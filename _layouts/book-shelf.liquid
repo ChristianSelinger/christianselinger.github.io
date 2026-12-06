@@ -6,17 +6,25 @@ layout: page
 {% if page.collection and page.collection.size > 0 %}
   {% assign collection = site[page.collection] %}
   {% if collection and collection.size > 0 %}
-    {% for item in collection reversed %}
-      {% assign current_year = item.started | date: '%Y' %}
-      {% if current_year != year %}
+    {% comment %} Sort books by author surname (last word of `author`), then by title {% endcomment %}
+    {% assign sort_keys = '' | split: '' %}
+    {% for book in collection %}
+      {% assign surname = book.author | default: '~' | split: ' ' | last %}
+      {% assign key = surname | append: ' ' | append: book.title | append: '::' | append: book.url %}
+      {% assign sort_keys = sort_keys | push: key %}
+    {% endfor %}
+    {% assign sort_keys = sort_keys | sort_natural %}
+    {% for key in sort_keys %}
+      {% assign item_url = key | split: '::' | last %}
+      {% assign item = collection | where: 'url', item_url | first %}
+      {% assign current_letter = key | slice: 0 | upcase %}
+      {% if current_letter != letter %}
         {% unless forloop.first %}
           </ul>
         {% endunless %}
-        <h1 id="y{{item.started | date: "%Y"}}">
-          <a href="{{ current_year | prepend: '/books/' | relative_url }}">{{ current_year }}</a>
-        </h1>
+        <h1 id="author-{{ current_letter | downcase }}">{{ current_letter }}</h1>
         <ul>
-          {% assign year = current_year %}
+          {% assign letter = current_letter %}
       {% endif %}
 
       <figure class="cover">

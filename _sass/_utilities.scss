@@ -497,8 +497,22 @@ ninja-keys::part(ninja-input-wrapper) {
 
 figure.cover {
   display: inline-block;
+  vertical-align: top;
   text-align: center;
   margin: 0.5rem; /* adjust as needed */
+
+  /* author + title under the cover, wrapped to the cover's width */
+  .book-meta {
+    width: 0;
+    min-width: 100%;
+    margin-top: 0.3rem;
+    font-size: 0.75rem;
+    line-height: 1.25;
+  }
+
+  .book-title {
+    color: var(--global-text-color-light);
+  }
 
   img {
     vertical-align: bottom;

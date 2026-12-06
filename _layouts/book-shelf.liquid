@@ -17,14 +17,8 @@ layout: page
     {% for key in sort_keys %}
       {% assign item_url = key | split: '::' | last %}
       {% assign item = collection | where: 'url', item_url | first %}
-      {% assign current_letter = key | slice: 0 | upcase %}
-      {% if current_letter != letter %}
-        {% unless forloop.first %}
-          </ul>
-        {% endunless %}
-        <h1 id="author-{{ current_letter | downcase }}">{{ current_letter }}</h1>
-        <ul>
-          {% assign letter = current_letter %}
+      {% if forloop.first %}
+        <div class="book-shelf">
       {% endif %}
 
       <figure class="cover">
@@ -48,9 +42,13 @@ layout: page
             <figcaption class="uncategorized">UNCATEGORIZED</figcaption>
           {% endif %}
         </a>
+        <div class="book-meta">
+          <span class="book-author">{{ item.author }}</span><br>
+          <a class="book-title" href="{{ item.url | relative_url }}">{{ item.title }}</a>
+        </div>
       </figure>
       {% if forloop.last %}
-        </ul>
+        </div>
       {% endif %}
     {% endfor %}
   {% endif %}
